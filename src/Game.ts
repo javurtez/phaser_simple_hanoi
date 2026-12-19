@@ -1,4 +1,4 @@
-import 'phaser';
+import Phaser from 'phaser';
 
 import MenuScene from './ts/Scene/MenuScene';
 import Preloader from './ts/Scene/Preloader';
@@ -10,15 +10,14 @@ const GameConfig: Phaser.Types.Core.GameConfig = {
   scale: {
     mode: Phaser.Scale.FIT,
     parent: "content",
-    width: 800,
+    width: 1066,
     height: 600,
-    autoCenter: Phaser.Scale.ENVELOP
+    autoCenter: Phaser.Scale.CENTER_BOTH
   },
   type: Phaser.AUTO,
   input: {
     keyboard: true
   },
-  render: { pixelArt: true, antialias: true },
   title: 'Hanoi',
   version: '0.0.1',
 };

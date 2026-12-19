@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import AudioManager from "../Managers/AudioManager";
 
 export default class BaseSlot extends Phaser.GameObjects.Image {

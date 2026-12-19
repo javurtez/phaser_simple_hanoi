@@ -1,5 +1,6 @@
+import Phaser from "phaser";
 import BasePanel from "./BasePanel";
-import Slider from 'phaser3-rex-plugins/plugins/slider.js';
+import Slider from 'phaser4-rex-plugins/plugins/slider.js';
 import BaseSlot from "./BaseSlot";
 import GameScene from "../Scene/GameScene";
 import Constants from "../../Constants";
@@ -12,32 +13,27 @@ export default class BoxCountPanel extends BasePanel {
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(scene, x, y);
 
-        var bg = scene.add.image(0, 0, "box");
-        bg.setInteractive().setScale(14).setOrigin(.5).setAlpha(.3);
-        var panel = scene.add.image(0, 0, "panel");
-        panel.setScale(2);
+        var bg = scene.add.rectangle(0, 0, scene.cameras.main.width, scene.cameras.main.height, Constants.DimColor, .6).setInteractive();
+        var panel = scene.add.nineslice(0, 0, "outerWindow", null, 520, 400, 100, 100, 60, 39);
+        var countBg = scene.add.nineslice(0, -45, "innerWindow", null, 260, 180, 48, 48, 48, 48).setScale(.5);
 
-        var setBoxTxt = scene.add.text(0, -120, "Set Disks").setFontSize(40).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
-        var boxCountTxt = scene.add.text(0, -75, this.min.toString()).setFontSize(54).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5).setFontStyle("Bold");
+        var setBoxTxt = scene.add.text(0, -130, "SET DISKS").setShadow(0, 4, Constants.FontShadowColor).setFontSize(52).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
+        var boxCountTxt = scene.add.text(0, -45, this.min.toString()).setFontSize(54).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
 
-        var okayBtn = new BaseSlot(scene, 0, 100, "button");
+        var okayBtn = new BaseSlot(scene, 0, 130, "button").setScale(.75);
         okayBtn.pointerUp = () => {
             GameScene.prototype.boxCount = this.slider.getValue(this.min, this.max);
             GameScene.prototype.setHanoiFunc();
             this.Close();
         }
-        var okayTxt = scene.add.text(okayBtn.x, okayBtn.y, "Set").setFontSize(38).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
+        var okayTxt = scene.add.text(okayBtn.x, okayBtn.y, "SET").setFontSize(36).setColor(Constants.FontDarkColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
 
-        var img = scene.add.circle(0, 0, 12, 0x000000);
+        var track = scene.add.image(0, 40, "sliderBackground");
+        var img = scene.add.image(0, 40, "thumb");
         var endPoints = {
-            endPoints: [{
-                x: img.x - 100,
-                y: img.y
-            },
-            {
-                x: img.x + 100,
-                y: img.y
-            }
+            endPoints: [
+                new Phaser.Math.Vector2(img.x - 180, img.y),
+                new Phaser.Math.Vector2(img.x + 180, img.y)
             ],
             value: 0
         }
@@ -66,11 +62,7 @@ export default class BoxCountPanel extends BasePanel {
                 }
             });
 
-        var graph = scene.add.graphics()
-            .lineStyle(9, 0x878787, .3)
-            .strokePoints(endPoints.endPoints);
-
-        this.add([bg, panel, setBoxTxt, boxCountTxt, graph, img, okayBtn, okayTxt]);
+        this.add([bg, panel, countBg, setBoxTxt, boxCountTxt, track, img, okayBtn, okayTxt]);
 
         scene.add.existing(this);
     }

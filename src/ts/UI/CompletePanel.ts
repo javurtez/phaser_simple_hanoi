@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import Constants from "../../Constants";
 import AudioManager from "../Managers/AudioManager";
 import BasePanel from "./BasePanel";
@@ -9,24 +10,23 @@ export default class CompletePanel extends BasePanel {
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(scene, x, y);
 
-        var bg = scene.add.image(0, 0, "box");
-        bg.setInteractive().setScale(14).setOrigin(.5).setAlpha(.3);
-        var panel = scene.add.image(0, 0, "panel");
-        panel.setScale(1.6);
+        var bg = scene.add.rectangle(0, 0, scene.cameras.main.width, scene.cameras.main.height, Constants.DimColor, .6).setInteractive();
+        var panel = scene.add.nineslice(0, 0, "outerWindow", null, 520, 400, 100, 100, 60, 39);
+        var countBg = scene.add.nineslice(0, 0, "innerWindow", null, 600, 220, 48, 48, 48, 48).setScale(.5);
 
-        var okayBtn = new BaseSlot(scene, 0, 100, "button");
+        var okayBtn = new BaseSlot(scene, 0, 120, "button").setScale(.75);
         okayBtn.pointerUp = () => {
             this.Close();
 
             scene.scene.stop(scene.scene.key);
             scene.scene.start(scene.scene.key);
         }
-        var okayTxt = scene.add.text(okayBtn.x, okayBtn.y, "Retry").setFontSize(28).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
+        var okayTxt = scene.add.text(okayBtn.x, okayBtn.y, "RETRY").setFontSize(36).setColor(Constants.FontDarkColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
 
-        var moveTxt = scene.add.text(0, -60, "Move Count").setFontSize(44).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
-        this.moveCountTxt = scene.add.text(moveTxt.x, -20, "0").setFontSize(54).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5).setFontStyle("Bold");
+        var moveTxt = scene.add.text(0, -115, "MOVE COUNT").setShadow(0, 4, Constants.FontShadowColor).setFontSize(52).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
+        this.moveCountTxt = scene.add.text(moveTxt.x, 0, "0").setFontSize(54).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
 
-        this.add([bg, panel, okayBtn, okayTxt, moveTxt, this.moveCountTxt]);
+        this.add([bg, panel, countBg, okayBtn, okayTxt, moveTxt, this.moveCountTxt]);
 
         scene.add.existing(this);
 
@@ -34,9 +34,9 @@ export default class CompletePanel extends BasePanel {
     }
 
     public OpenComplete(count: number, max: number) {
-        AudioManager.Instance.PlaySFXOneShot(count > max ? "errorSfx" : "completeSfx", .5);
+        AudioManager.Instance.PlaySFXOneShot(count > max ? "exceedSfx" : "completeSfx", .5);
         super.Open();
-        this.moveCountTxt.setTintFill(count > max ? 0xbd1e13 : 0x000000)
+        this.moveCountTxt.setColor(count > max ? Constants.FontExceedColor : Constants.FontColor);
         this.moveCountTxt.setText(count + " / " + max);
     }
 }

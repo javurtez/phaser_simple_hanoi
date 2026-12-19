@@ -1,3 +1,5 @@
+import Phaser from "phaser";
+
 export default class BasePanel extends Phaser.GameObjects.Container {
     public Open(): void {
         this.setActive(true);

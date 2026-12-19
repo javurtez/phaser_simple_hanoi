@@ -1,18 +1,19 @@
 {
   "name": "hanoi",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
-    "dev": "vite --https --open",
+    "dev": "vite --open",
     "build": "tsc && vite build",
     "serve": "vite preview --open"
   },
   "devDependencies": {
-    "typescript": "^4.3.5",
-    "vite": "^2.5.0"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   },
   "dependencies": {
-    "@types/node": "^16.7.4",
-    "phaser": "^3.55.2",
-    "phaser3-rex-plugins": "^1.1.59"
+    "@types/node": "^26.6.12",
+    "phaser": "^4.3.0",
+    "phaser4-rex-plugins": "^4.2.0"
   }
 }

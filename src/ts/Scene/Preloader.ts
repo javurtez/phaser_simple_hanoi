@@ -1,19 +1,31 @@
+import Phaser from "phaser";
 import Constants from "../../Constants";
 import Utilities from "../../Utilities";
 import AudioManager from "../Managers/AudioManager";
 import SplashScreen from "./SplashScreen";
 
-import box from "../../assets/UI/GUI_White.png";
 import button from "../../assets/UI/Button.png";
-import panel from "../../assets/UI/Panel.png";
+import buttonRound from "../../assets/UI/ButtonRound.png";
+import innerWindow from "../../assets/UI/InnerWindow.png";
+import input from "../../assets/UI/Input.png";
+import outerWindow from "../../assets/UI/OuterWindow.png";
+import pill from "../../assets/UI/Pill.png";
 import replay from "../../assets/UI/Replay.png";
+import sky from "../../assets/UI/Sky.png";
+import sliderBackground from "../../assets/UI/SliderBackground.png";
+import star from "../../assets/UI/Star.png";
+import thumb from "../../assets/UI/Thumb.png";
+
+import fantasyToon from "../../assets/Font/FantasyToonSolid.ttf";
+import lato from "../../assets/Font/Lato-Regular.ttf";
 
 import click from "../../assets/Audio/click.wav";
-import errorSfx from "../../assets/Audio/Bells1.mp3";
-import placeSfx from "../../assets/Audio/Clank_4.mp3";
+import errorSfx from "../../assets/Audio/Clank_4.mp3";
+import exceedSfx from "../../assets/Audio/Bells1.mp3";
+import placeSfx from "../../assets/Audio/UI_Quirky22.mp3";
 import completeSfx from "../../assets/Audio/PowerUp19.mp3";
 import moveSfx from "../../assets/Audio/UI_Quirky19.mp3";
-import bgm from "../../assets/Audio/bgm.mp3";
+import bgm from "../../assets/Audio/Building-Stuff.mp3";
 
 export default class Preloader extends Phaser.Scene {
 	/**
@@ -26,14 +38,25 @@ export default class Preloader extends Phaser.Scene {
 
 		this.cameras.main.backgroundColor = Phaser.Display.Color.HexStringToColor(Constants.BackgroundHex);
 
-		this.load.image("box", box);
 		this.load.image("button", button);
-		this.load.image("panel", panel);
+		this.load.image("buttonRound", buttonRound);
+		this.load.image("innerWindow", innerWindow);
+		this.load.image("input", input);
+		this.load.image("outerWindow", outerWindow);
+		this.load.image("pill", pill);
 		this.load.image("replay", replay);
-		
+		this.load.image("sky", sky);
+		this.load.image("sliderBackground", sliderBackground);
+		this.load.image("star", star);
+		this.load.image("thumb", thumb);
+
+		this.load.font(Constants.FontFamily, fantasyToon);
+		this.load.font(Constants.FontLabelFamily, lato);
+
 		this.load.audio("bgm", bgm);
 		this.load.audio("click", click);
 		this.load.audio("errorSfx", errorSfx);
+		this.load.audio("exceedSfx", exceedSfx);
 		this.load.audio("placeSfx", placeSfx);
 		this.load.audio("completeSfx", completeSfx);
 		this.load.audio("moveSfx", moveSfx);
@@ -69,7 +92,7 @@ export default class Preloader extends Phaser.Scene {
 				color: outerTextColor
 			}
 		});
-		loadingText.setOrigin(0.5, 0.5).setFontFamily("kenney_pixel");
+		loadingText.setOrigin(0.5, 0.5);
 
 		const percentText = this.make.text({
 			x: width / 2,
@@ -80,7 +103,7 @@ export default class Preloader extends Phaser.Scene {
 				color: "#ffffff"
 			}
 		});
-		percentText.setOrigin(0.5, 0.5).setFontFamily("kenney_pixel");
+		percentText.setOrigin(0.5, 0.5);
 
 		const assetText = this.make.text({
 			x: width / 2,

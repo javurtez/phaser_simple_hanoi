@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import Constants from "../../Constants";
 import Utilities from "../../Utilities";
 import AudioManager from "../Managers/AudioManager";

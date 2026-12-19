@@ -1,43 +1,37 @@
+import Phaser from "phaser";
 import Constants from "../../Constants";
 import BasePanel from "./BasePanel";
 import BaseSlot from "./BaseSlot";
 
 export default class GamePanel extends BasePanel {
     moveCountTxt: Phaser.GameObjects.Text;
-    moveCountProgressTxt: Phaser.GameObjects.Text;
-    progressBarImg: Phaser.GameObjects.Image;
-    maxScaleX: number = 5;
+    maxMoveCountTxt: Phaser.GameObjects.Text;
 
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(scene, x, y);
 
-        var moveTxt = scene.add.text(-100, -172, "Moves:").setFontSize(38).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(1, .5);
-        this.moveCountTxt = scene.add.text(-70, -172, "0").setFontSize(38).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(1, .5).setFontStyle("Bold");
-        this.moveCountProgressTxt = scene.add.text(250, -172, "0").setFontSize(28).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(0, .5).setFontStyle("Bold");
+        var bg = scene.add.nineslice(0, 0, "input", null, 450, 114, 36, 36, 30, 30).setScale(1 / 1.5);
+        var moveTxt = scene.add.text(-57, -24, "MOVES").setFontSize(22).setColor(Constants.FontColor).setFontFamily(Constants.FontLabelFamily).setOrigin(.5).setFontStyle("Bold").setAlpha(.7);
+        this.moveCountTxt = scene.add.text(-57, 10, "0").setFontSize(48).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5);
+        this.maxMoveCountTxt = scene.add.text(87, 0, "/ 0").setFontSize(30).setColor(Constants.FontColor).setFontFamily(Constants.FontFamily).setOrigin(.5).setAlpha(.7);
 
-        var progressBarBg = scene.add.image(35, -170, "box").setOrigin(0, .5).setScale(this.maxScaleX + .15, .45).setAlpha(.5);
-        this.progressBarImg = scene.add.image(40, -170, "box").setOrigin(0, .5).setScale(0, .3);
-
-        var replyBtn = new BaseSlot(scene, -340, -170, "replay").setScale(.8);
-        replyBtn.pointerUp = () => {            
+        var replyBtn = new BaseSlot(scene, 60 - x, 10, "buttonRound").setDisplaySize(88, 88);
+        replyBtn.pointerUp = () => {
             this.Close();
 
             scene.scene.stop(scene.scene.key);
             scene.scene.start(scene.scene.key);
         }
+        var replyIcon = scene.add.image(replyBtn.x, replyBtn.y, "replay").setScale(.75);
 
-        this.add([moveTxt, this.moveCountTxt, progressBarBg, this.progressBarImg, this.moveCountProgressTxt, replyBtn]);
+        this.add([bg, moveTxt, this.moveCountTxt, this.maxMoveCountTxt, replyBtn, replyIcon]);
 
         scene.add.existing(this);
     }
 
     public SetUpdateMoveCount(count: number, max: number) {
-        this.moveCountTxt.setTintFill(count > max ? 0xbd1e13 : 0x000000)
+        this.moveCountTxt.setColor(count > max ? Constants.FontExceedColor : Constants.FontColor);
         this.moveCountTxt.setText(count.toString());
-        this.moveCountProgressTxt.setText(count + " / " + max);
-
-        var scaleX = (count / max) * this.maxScaleX;
-        if (scaleX > this.maxScaleX) return;
-        this.progressBarImg.setScale(scaleX, .3);
+        this.maxMoveCountTxt.setText("/ " + max);
     }
 }
